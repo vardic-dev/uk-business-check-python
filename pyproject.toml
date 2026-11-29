@@ -4,19 +4,37 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "vardic-uk-business-check"
-version = "1.1.0"
+version = "1.1.1"
 description = "UK business check API client: Companies House status and filings, charity status and EORI checks in one call, with risk flags."
 readme = "README.md"
 requires-python = ">=3.9"
 license = { text = "MIT" }
+maintainers = [{ name = "Vardic", email = "hello@vardic.dev" }]
 authors = [{ name = "Vardic", email = "hello@vardic.dev" }]
 keywords = ["companies-house", "company-check", "kyb", "eori", "charity-commission", "uk"]
-classifiers = ["Programming Language :: Python :: 3", "License :: OSI Approved :: MIT License", "Operating System :: OS Independent"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Typing :: Typed",
+]
 
 [project.urls]
 Homepage = "https://vardic.dev/business"
 Documentation = "https://vardic.dev/docs/business"
 Source = "https://github.com/vardic-dev/uk-business-check-python"
+Issues = "https://github.com/vardic-dev/uk-business-check-python/issues"
+Changelog = "https://github.com/vardic-dev/uk-business-check-python/blob/main/CHANGELOG.md"
 
 [tool.setuptools]
 packages = ["uk_business_check"]
+
+[tool.setuptools.package-data]
+uk_business_check = ["py.typed"]

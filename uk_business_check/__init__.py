@@ -16,7 +16,7 @@ import urllib.request
 from typing import Any, Iterable, Optional
 
 __all__ = ["BusinessCheck", "VardicApiError", "verify_webhook"]
-__version__ = "1.1.0"
+__version__ = "1.1.1"
 
 
 class VardicApiError(Exception):
@@ -49,6 +49,8 @@ class _Client:
                 j = json.loads(e.read() or b"{}")
             except ValueError:
                 j = {}
+            finally:
+                e.close()
             err = j.get("error") or {}
             raise VardicApiError(e.code, err.get("code", "http_error"), err.get("message", f"HTTP {e.code}"), j) from None
 
