@@ -1,6 +1,6 @@
 # UK business check API for Python
 
-[![CI](https://github.com/vardic-dev/uk-business-check-python/actions/workflows/ci.yml/badge.svg)](https://github.com/vardic-dev/uk-business-check-python/actions/workflows/ci.yml) [![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue.svg)](LICENSE)
+[![PyPI](https://img.shields.io/pypi/v/vardic-uk-business-check)](https://pypi.org/project/vardic-uk-business-check/) [![CI](https://github.com/vardic-dev/uk-business-check-python/actions/workflows/ci.yml/badge.svg)](https://github.com/vardic-dev/uk-business-check-python/actions/workflows/ci.yml) [![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue.svg)](LICENSE)
 
 Check any UK company with one call: Companies House status, filings and overdue flags, charity status, an optional EORI check, and plain risk flags on top.
 
@@ -21,7 +21,7 @@ for f in c["flags"]:
 ## Install
 
 ```sh
-pip install git+https://github.com/vardic-dev/uk-business-check-python
+pip install vardic-uk-business-check
 ```
 
 Python 3.9+, standard library only.

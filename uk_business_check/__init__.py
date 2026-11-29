@@ -16,7 +16,7 @@ import urllib.request
 from typing import Any, Iterable, Optional
 
 __all__ = ["BusinessCheck", "VardicApiError", "verify_webhook"]
-__version__ = "1.1.1"
+__version__ = "1.1.2"
 
 
 class VardicApiError(Exception):
