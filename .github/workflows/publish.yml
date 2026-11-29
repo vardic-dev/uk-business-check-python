@@ -9,7 +9,7 @@ permissions:
 
 jobs:
   pypi:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04 # Python 3.9 is not available on newer images
     environment: pypi
     permissions:
       contents: read
