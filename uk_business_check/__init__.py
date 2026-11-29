@@ -1,4 +1,4 @@
-"""UK business check API client: Companies House, HMRC VAT and charity status in one call.
+"""UK business check API client: Companies House status and filings, charity status, EORI checks and risk flags in one call.
 
 Docs: https://vardic.dev/docs/business  Product page: https://vardic.dev/business
 Standard library only (Python 3.9+).
@@ -16,7 +16,7 @@ import urllib.request
 from typing import Any, Iterable, Optional
 
 __all__ = ["BusinessCheck", "VardicApiError", "verify_webhook"]
-__version__ = "1.0.0"
+__version__ = "1.1.0"
 
 
 class VardicApiError(Exception):
@@ -66,7 +66,7 @@ class BusinessCheck(_Client):
     """Client for the UK business check API.
 
     >>> api = BusinessCheck()          # reads VARDIC_API_KEY
-    >>> c = api.check("16716814", vat="GB553557881")["data"]
+    >>> c = api.check("00445790")["data"]   # Tesco PLC
     >>> c["company"]["status"], c["risk"], c["flags"]
     """
 
@@ -86,10 +86,11 @@ class BusinessCheck(_Client):
         return self._req("GET", "/v1/companies/search?" + urllib.parse.urlencode({"q": name}))
 
     def vat(self, vat_number: str) -> Any:
+        """Validate a UK VAT number with HMRC. Not open yet: raises a 503 upstream_unavailable, which is not counted."""
         return self._req("GET", "/v1/vat/" + urllib.parse.quote(vat_number, safe=""))
 
     def eori(self, eori_number: str) -> Any:
-        """Validate a UK (GB/XI) or EU EORI number."""
+        """Validate a UK (GB) EORI number with HMRC."""
         return self._req("GET", "/v1/eori/" + urllib.parse.quote(eori_number, safe=""))
 
     def watch(self, company_number: str, url: str, events: Optional[Iterable[str]] = None, email_digest: bool = False) -> Any:

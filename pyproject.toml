@@ -5,17 +5,17 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "vardic-uk-business-check"
 version = "1.1.0"
-description = "UK business check API client - Companies House, HMRC VAT number validation and charity status in one call, with risk flags."
+description = "UK business check API client: Companies House status and filings, charity status and EORI checks in one call, with risk flags."
 readme = "README.md"
 requires-python = ">=3.9"
 license = { text = "MIT" }
 authors = [{ name = "Vardic", email = "hello@vardic.dev" }]
-keywords = ["companies-house", "vat", "hmrc", "kyb", "company-check", "uk"]
+keywords = ["companies-house", "company-check", "kyb", "eori", "charity-commission", "uk"]
 classifiers = ["Programming Language :: Python :: 3", "License :: OSI Approved :: MIT License", "Operating System :: OS Independent"]
 
 [project.urls]
-Homepage = "https://vardic.dev"
-Documentation = "https://vardic.dev/docs"
+Homepage = "https://vardic.dev/business"
+Documentation = "https://vardic.dev/docs/business"
 Source = "https://github.com/vardic-dev/uk-business-check-python"
 
 [tool.setuptools]

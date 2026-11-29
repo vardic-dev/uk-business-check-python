@@ -1,34 +1,79 @@
 # UK business check API for Python
 
-> **UK VAT checks are coming soon.** Company, EORI and charity checks are live now, so one call already gives you status, filings and risk flags. Until VAT opens, `vat` is `null`, `meta.sources.hmrc` is `unavailable` and `vat()` returns 503, which never counts against your plan. Get a free key at https://vardic.dev/signup
-
-Check a UK company in one call. You get Companies House status, age, overdue flags and filings. HMRC validates the VAT number, the Charity Commission gives charity status, and plain risk flags sit on top. Officer and PSC data come back as counts only. Standard library only, Python 3.9+.
-
-Free plan with 50 checks a month: https://vardic.dev/business. Docs: https://vardic.dev/docs/business
-
-```sh
-pip install git+https://github.com/vardic-dev/uk-business-check-python
-```
+Check any UK company with one call: Companies House status, filings and overdue flags, charity status, an optional EORI check, and plain risk flags on top.
 
 ```python
 from uk_business_check import BusinessCheck
 
 api = BusinessCheck()  # reads VARDIC_API_KEY
-c = api.check("16716814", vat="GB553557881")["data"]
+c = api.check("00445790")["data"]  # Tesco PLC
 
 print(c["company"]["name"], c["company"]["status"], c["company"]["ageYears"])
-print("VAT valid:", (c["vat"] or {}).get("valid"))  # None until HMRC is connected
+print("Accounts overdue:", c["company"]["accounts"]["overdue"])
+print("Charity:", (c["charity"] or {}).get("found"))
+print("Risk:", c["risk"])
 for f in c["flags"]:
     print(f["severity"], f["message"])
-
-matches = api.search("example trading")
-
-# UK and EU EORI numbers, on their own or in check(..., eori=...)
-eori = api.eori("GB123456789000")["data"]["data"]["items"]
 ```
 
-A `vd_test_` key returns sandbox data and is not metered. `api.watch("16716814", url)` sends signed events when status, overdue flags or risk change. Check each one with `verify_webhook`.
+## Install
 
-Company data comes from the Companies House public register. VAT checks use HMRC. Charity data is from the Charity Commission (Open Government Licence v3.0). Not affiliated with or endorsed by Companies House, HMRC or the Charity Commission.
+```sh
+pip install git+https://github.com/vardic-dev/uk-business-check-python
+```
 
-MIT licence. Made by [Vardic](https://vardic.dev).
+Python 3.9+, standard library only.
+
+## What you get
+
+- **Company check** (`check`): status, type, age, SIC codes, registered office, accounts and confirmation statement due dates with overdue flags, insolvency and charge flags, the latest filings, and officer and PSC counts. Add `include=["officers", "psc", "charges", "filings"]` for the full lists.
+- **Charity status** from the Charity Commission register, matched by company number.
+- **EORI check** (`eori`, or `check(number, eori=...)`) for UK (GB) EORI numbers, from HMRC.
+- **Search** companies by name (`search`, up to 10 matches).
+- **Risk flags**: `risk` is `none`, `low`, `medium` or `high`, with a readable reason for each flag.
+- **Watches** (`watch`): signed webhooks when a company's status, filings, charges, officers or risk change, or when it appears in a Gazette insolvency notice.
+
+```python
+matches = api.search("tesco")["data"]["items"]
+eori = api.eori("GB123456789000")["data"]
+print(eori["valid"])
+```
+
+UK VAT number checks are not open yet: until they are, `c["vat"]` is `None` and `vat()` raises a 503 that is not counted.
+
+## Sandbox key
+
+Every account gets a `vd_test_` key as well as a live key. It returns made-up data for any company number and is never counted. Number `00000000` returns `company_not_found`.
+
+## Webhooks
+
+```python
+api.watch("00445790", "https://example.com/hooks/vardic")
+
+from uk_business_check import verify_webhook
+ok = verify_webhook(request.body, request.headers["vardic-signature"], WEBHOOK_SECRET)
+```
+
+Watches need a live key. Pass the raw request body as bytes. Event types and payloads: https://vardic.dev/docs/webhooks
+
+## Errors
+
+Failed calls raise `VardicApiError` with `.status` and `.code`, for example `company_not_found` (404), `quota_exceeded` (429) or `upstream_unavailable` (503). Calls that fail with 503 are not counted.
+
+## Pricing
+
+Free plan: 50 checks a month, no card needed. Paid plans start at £29 a month for 1,000 checks. See https://vardic.dev/pricing
+
+## Links
+
+- Get a free key: https://vardic.dev/signup
+- API docs: https://vardic.dev/docs/business
+- JavaScript client: https://github.com/vardic-dev/uk-business-check-js
+
+## Data
+
+Contains public sector information licensed under the Open Government Licence v3.0, from Companies House and the Charity Commission. EORI data from HMRC. Not affiliated with or endorsed by Companies House, HMRC or the Charity Commission.
+
+## Licence
+
+MIT. Made by [Vardic](https://vardic.dev).
